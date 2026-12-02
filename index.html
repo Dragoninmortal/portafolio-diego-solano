@@ -763,16 +763,12 @@
         }
       });
       // Recuperar foto previa guardada localmente si existe
-      try {
-        const savedPhoto = localStorage.getItem(STORAGE_KEYS.photo);
-        if (savedPhoto) {
-          updatePhotoView(savedPhoto);
-        } else {
-          updatePhotoView(null);
-        }
-      } catch (err) {
-        updatePhotoView(null);
-      }
+     try {
+       const savedPhoto = localStorage.getItem(STORAGE_KEYS.photo);
+       updatePhotoView(savedPhoto || DEFAULT_PHOTO);
+     } catch (err) {
+       updatePhotoView(DEFAULT_PHOTO);
+     }
 
       // Cargar imagen elegida por el usuario mediante FileReader
       if (photoInput) {
