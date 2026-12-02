@@ -734,9 +734,9 @@
       /**
        * Actualiza el estado visual del marco de foto de perfil sin aplicar filtros ni recortes faciales.
        */
-      function updatePhotoView(dataUrl) {
-        if (dataUrl && typeof dataUrl === 'string') {
-          profilePhoto.src = dataUrl;
+      function updatePhotoView(photoSrc) {
+        if (photoSrc && typeof photoSrc === 'string') {
+          profilePhoto.src = photoSrc;
           profilePhoto.classList.remove('hidden');
           photoFallback.classList.add('hidden');
           removePhotoBtn.classList.remove('hidden');
@@ -755,7 +755,13 @@
           `;
         }
       }
-
+      // Si por alguna razón falla por.jpg (por ejemplo, si el archivo no existe), ocultar imagen y mostrar respaldo
+      profilePhoto.addEventListener('error', () => {
+        if (profilePhoto.getAttribute('src') === DEFAULT_PHOTO) {
+          profilePhoto.classList.add('hidden');
+          photoFallback.classList.remove('hidden');
+        }
+      });
       // Recuperar foto previa guardada localmente si existe
       try {
         const savedPhoto = localStorage.getItem(STORAGE_KEYS.photo);
