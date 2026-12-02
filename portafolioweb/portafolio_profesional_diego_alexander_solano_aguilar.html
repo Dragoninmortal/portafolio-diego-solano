@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <!-- Configuración básica del documento y viewport responsivo -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Profesional — Diego Alexander Solano Aguilar | Ingeniería de Ciberseguridad</title>
+
+  <!-- Tipografía Inter desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            navy: {
+              850: '#132238',
+              900: '#0b172a',
+              950: '#060d18'
+            },
+            tealsec: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Fondo sutil de cuadrícula técnica adaptable a modo claro y oscuro */
+    .tech-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    }
+
+    .dark .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+
+    /* Estilos específicos para impresión o guardar como PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-surface {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-tealsec-500/20 selection:text-tealsec-700 dark:selection:text-tealsec-300">
+
+  <!-- Barra de notificación visual para acciones del usuario (reemplaza alert()) -->
+  <div
+    id="statusBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-navy-900 dark:bg-tealsec-600 text-white px-4 py-3 text-sm font-medium shadow-xl border border-white/10 transition-all no-print"
+  >
+    <div class="flex items-center gap-2.5">
+      <svg class="w-4 h-4 shrink-0 text-tealsec-300 dark:text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="statusBannerText">Acción completada.</span>
+    </div>
+  </div>
+
+  <!-- Encabezado superior fijo con navegación y controles rápidos -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-navy-950/90 border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Identidad académica y profesional -->
+      <a href="#presentacion" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 dark:bg-tealsec-600 text-white flex items-center justify-center font-mono font-bold text-sm shrink-0 shadow-sm">
+          DS
+        </div>
+        <div class="truncate">
+          <span class="block text-sm font-bold text-slate-900 dark:text-white truncate">
+            Diego Solano Aguilar
+          </span>
+          <span class="block text-[11px] font-mono text-tealsec-700 dark:text-tealsec-400 truncate">
+            Ing. de Ciberseguridad · SENATI Trujillo
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación en escritorio -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#presentacion" class="hover:text-tealsec-600 dark:hover:text-tealsec-400 transition-colors">01. Presentación</a>
+        <a href="#objetivo-intereses" class="hover:text-tealsec-600 dark:hover:text-tealsec-400 transition-colors">02. Objetivo & Áreas</a>
+        <a href="#evidencias" class="hover:text-tealsec-600 dark:hover:text-tealsec-400 transition-colors">03. Evidencias & Labs</a>
+        <a href="#contacto" class="hover:text-tealsec-600 dark:hover:text-tealsec-400 transition-colors">04. Contacto</a>
+      </nav>
+
+      <!-- Acciones rápidas: copiar correo, imprimir/PDF y tema claro/oscuro -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="copyEmailBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-navy-850 dark:hover:bg-navy-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          title="Copiar correo electrónico"
+        >
+          <svg class="w-3.5 h-3.5 text-tealsec-600 dark:text-tealsec-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="hidden sm:inline">Copiar correo</span>
+        </button>
+
+        <button
+          id="printPdfBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-850 dark:bg-tealsec-600 dark:hover:bg-tealsec-500 text-white transition-colors cursor-pointer"
+          title="Imprimir o guardar portafolio como PDF"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hidden sm:inline">Guardar PDF</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-850 dark:hover:bg-navy-900 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          title="Alternar tema claro / oscuro"
+        >
+          <!-- Icono Sol (visible en modo oscuro) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Icono Luna (visible en modo claro) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de navegación secundaria para pantallas móviles -->
+    <div class="flex md:hidden items-center justify-around border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-white/95 dark:bg-navy-950/95">
+      <a href="#presentacion" class="px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-850">Presentación</a>
+      <a href="#objetivo-intereses" class="px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-850">Objetivo</a>
+      <a href="#evidencias" class="px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-850">Evidencias</a>
+      <a href="#contacto" class="px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-850">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         SECCIÓN 01: PERFIL PROFESIONAL Y PRESENTACIÓN
+         ===================================================================== -->
+    <section id="presentacion" class="tech-grid py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Columna de perfil profesional y propósito (7 columnas) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-tealsec-500/10 text-tealsec-700 dark:text-tealsec-400 border border-tealsec-500/25">
+              <span class="w-2 h-2 rounded-full bg-tealsec-500"></span>
+              PORTAFOLIO PROFESIONAL · INGENIERÍA DE CIBERSEGURIDAD
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy-900 dark:text-white leading-tight">
+                Diego Alexander <span class="text-tealsec-600 dark:text-tealsec-400">Solano Aguilar</span>
+              </h1>
+              <p class="mt-2 text-base sm:text-lg font-semibold text-slate-700 dark:text-slate-200">
+                Estudiante de Ingeniería de Ciberseguridad — SENATI (Trujillo)
+              </p>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-tealsec-600 dark:text-tealsec-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Salaverry · Trujillo, La Libertad, Perú
+              </p>
+            </div>
+
+            <div class="space-y-3.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p>
+                Soy estudiante de <strong class="text-slate-900 dark:text-white font-semibold">Ingeniería de Ciberseguridad en SENATI (Trujillo)</strong>. Me destaco por ser analítico, metódico y comprometido con la mejora continua, con enfoque práctico en seguridad informática, redes, administración de sistemas y automatización.
+              </p>
+              <p>
+                He complementado mi formación con experiencias prácticas en el <strong class="text-slate-900 dark:text-white font-semibold">Área de Sistemas de la Municipalidad Distrital de Salaverry</strong> (soporte operativo, inspección de servidores en rack, monitoreo de red e inventario TI) y en <strong class="text-slate-900 dark:text-white font-semibold">evaluación de vulnerabilidades en aplicaciones web en Corporación Tecnología Innovated S.A.C.</strong> (bajo estrictos criterios de confidencialidad), además de desarrollar <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-navy-850 text-tealsec-700 dark:text-tealsec-400">SentinelQA</span> con Python y Selenium.
+              </p>
+            </div>
+
+            <!-- Tarjetas de resumen rápido -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Institución</div>
+                <div class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">SENATI Trujillo</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Ing. de Ciberseguridad</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Sistemas & Red</div>
+                <div class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">Muni. Salaverry</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Soporte, Rack e Inventario</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Seguridad Web & QA</div>
+                <div class="text-sm font-bold text-navy-900 dark:text-white mt-0.5">Innovated & SentinelQA</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Evaluación & Python</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna de foto real sin alterar el rostro con carga local segura (5 columnas) -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-lg p-5 print-surface">
+              <!-- Contenedor vertical limpio, sin filtros ni deformaciones faciales -->
+              <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+                <img
+                  id="profilePhoto"
+                  alt="Fotografía de perfil de Diego Alexander Solano Aguilar"
+                  class="hidden w-full h-full object-cover object-top"
+                />
+
+                <!-- Respaldo limpio cuando no hay fotografía cargada -->
+                <div id="photoFallback" class="p-6 text-center space-y-3">
+                  <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-900/5 dark:bg-tealsec-500/10 border border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center text-navy-900 dark:text-tealsec-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                      Foto de perfil pendiente de cargar
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                      Usa el botón <span class="font-semibold text-slate-700 dark:text-slate-200">Cargar mi foto real</span> para mostrar tu imagen original directamente aquí sin alteraciones.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Barra de estado y botón para quitar la foto cargada -->
+              <div class="mt-3 flex items-center justify-between text-xs">
+                <span id="photoStatusLabel" class="inline-flex items-center gap-1.5 font-mono text-slate-500 dark:text-slate-400">
+                  <span id="photoStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  Sin imagen cargada
+                </span>
+                <button
+                  id="removePhotoBtn"
+                  type="button"
+                  class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline cursor-pointer no-print"
+                >
+                  Quitar foto
+                </button>
+              </div>
+
+              <!-- Input oculto + botón 'Cargar mi foto real' -->
+              <input
+                id="photoInput"
+                type="file"
+                accept="image/*"
+                class="sr-only"
+              />
+              <div class="mt-3 no-print">
+                <label
+                  for="photoInput"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 hover:bg-navy-850 dark:bg-tealsec-600 dark:hover:bg-tealsec-500 text-white transition-colors cursor-pointer shadow-sm"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  Cargar mi foto real
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 02: OBJETIVO PROFESIONAL, INTERESES Y HABILIDADES
+         ===================================================================== -->
+    <section id="objetivo-intereses" class="py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-tealsec-700 dark:text-tealsec-400">
+              Sección 02 · Propósito y Enfoque Técnico
+            </span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+              Objetivo Profesional e Intereses
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+            Orientación hacia la defensa de infraestructuras, evaluación segura de aplicaciones y automatización de tareas técnicas.
+          </p>
+        </div>
+
+        <!-- Recuadro de objetivo profesional -->
+        <div class="rounded-3xl bg-navy-900 dark:bg-navy-900 text-white p-6 sm:p-8 border border-tealsec-500/25 shadow-sm print-surface">
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-tealsec-400 mb-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Objetivo Profesional
+          </div>
+          <p class="text-base sm:text-lg leading-relaxed text-slate-100">
+            Consolidar mi desarrollo profesional en el área de <strong class="text-tealsec-400 font-semibold">ciberseguridad</strong>, aplicando mis conocimientos en evaluación de vulnerabilidades web en entornos autorizados, administración y soporte de sistemas, redes y automatización con Python para proteger la disponibilidad, integridad y confidencialidad de los activos digitales.
+          </p>
+        </div>
+
+        <!-- Áreas de interés y desarrollo -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+            <div class="text-xs font-mono font-semibold text-tealsec-700 dark:text-tealsec-400">01 / REDES & SOC</div>
+            <h3 class="mt-1 text-base font-bold text-navy-900 dark:text-white">Redes y Operaciones</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Fundamentos de redes, diagnóstico de conectividad, monitoreo de activos y análisis de tráfico seguro.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+            <div class="text-xs font-mono font-semibold text-tealsec-700 dark:text-tealsec-400">02 / SEGURIDAD WEB</div>
+            <h3 class="mt-1 text-base font-bold text-navy-900 dark:text-white">Evaluación de Vulnerabilidades</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Revisión de configuraciones, exposición y controles en aplicaciones web dentro de entornos autorizados y documentados.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+            <div class="text-xs font-mono font-semibold text-tealsec-700 dark:text-tealsec-400">03 / SISTEMAS & RACK</div>
+            <h3 class="mt-1 text-base font-bold text-navy-900 dark:text-white">Sistemas e Infraestructura</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Administración de servidores, mantenimiento preventivo, inspección física en gabinete rack e inventario de activos TI.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 print-surface">
+            <div class="text-xs font-mono font-semibold text-tealsec-700 dark:text-tealsec-400">04 / AUTOMATIZACIÓN</div>
+            <h3 class="mt-1 text-base font-bold text-navy-900 dark:text-white">Desarrollo y Scripting</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Creación de herramientas con Python y Selenium WebDriver, generación de reportes técnicos y buenas prácticas de código.
+            </p>
+          </div>
+        </div>
+
+        <!-- Habilidades técnicas y lenguajes -->
+        <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 print-surface">
+          <h3 class="text-base font-bold text-navy-900 dark:text-white mb-4">
+            Habilidades Técnicas, Lenguajes y Herramientas
+          </h3>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-xl bg-tealsec-500/10 text-tealsec-800 dark:text-tealsec-300 border border-tealsec-500/20 font-semibold">Python</span>
+            <span class="px-3 py-1.5 rounded-xl bg-tealsec-500/10 text-tealsec-800 dark:text-tealsec-300 border border-tealsec-500/20 font-semibold">Selenium WebDriver</span>
+            <span class="px-3 py-1.5 rounded-xl bg-tealsec-500/10 text-tealsec-800 dark:text-tealsec-300 border border-tealsec-500/20 font-semibold">openpyxl</span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20 font-semibold">Fundamentos de Redes</span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20 font-semibold">Administración de Sistemas</span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20 font-semibold">Evaluación de Seguridad Web</span>
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 border border-indigo-500/20 font-semibold">C / C++ / C#</span>
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 border border-indigo-500/20 font-semibold">HTML / JSON</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Soporte TI & Inventario</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 03: PROYECTOS, LABORATORIOS Y EVIDENCIAS CON FILTROS
+         ===================================================================== -->
+    <section id="evidencias" class="py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-tealsec-700 dark:text-tealsec-400">
+              Sección 03 · Prácticas y Desarrollo Técnico
+            </span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+              Evidencias de Proyectos y Laboratorios
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Filtra por categoría para explorar evidencias en redes, sistemas, análisis y desarrollo.
+          </p>
+        </div>
+
+        <!-- Botones de filtro por categoría -->
+        <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filtrar evidencias por categoría">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white dark:bg-tealsec-600 transition-colors cursor-pointer"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            data-filter="redes"
+            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-tealsec-500/50 transition-colors cursor-pointer"
+          >
+            Redes
+          </button>
+          <button
+            type="button"
+            data-filter="sistemas"
+            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-tealsec-500/50 transition-colors cursor-pointer"
+          >
+            Sistemas
+          </button>
+          <button
+            type="button"
+            data-filter="analisis"
+            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-tealsec-500/50 transition-colors cursor-pointer"
+          >
+            Análisis
+          </button>
+          <button
+            type="button"
+            data-filter="desarrollo"
+            class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-tealsec-500/50 transition-colors cursor-pointer"
+          >
+            Desarrollo
+          </button>
+        </div>
+
+        <!-- Grid de evidencias técnicas filtrables -->
+        <div id="evidenceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Evidencia 1: Evaluación Web (Análisis) -->
+          <article data-category="analisis" class="evidence-card p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between print-surface">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300">
+                  Análisis
+                </span>
+                <span class="text-xs font-mono text-slate-400">Feb – Jun 2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                Evaluación de Vulnerabilidades en Aplicaciones Web
+              </h3>
+              <p class="text-xs font-medium text-tealsec-700 dark:text-tealsec-400 mt-0.5">
+                Corporación Tecnología Innovated S.A.C. · Prácticas Preprofesionales
+              </p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Ejecución de pruebas de evaluación de seguridad en aplicaciones web dentro de entornos debidamente autorizados, identificando debilidades de configuración o validación y redactando recomendaciones de mitigación bajo estrictos criterios de confidencialidad.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>#SeguridadWeb</span>
+              <span>#EvaluaciónAutorizada</span>
+              <span>#Remediación</span>
+            </div>
+          </article>
+
+          <!-- Evidencia 2: Servidores en Rack y Soporte TI (Sistemas) -->
+          <article data-category="sistemas" class="evidence-card p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between print-surface">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-sky-500/10 text-sky-800 dark:text-sky-300">
+                  Sistemas
+                </span>
+                <span class="text-xs font-mono text-slate-400">2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                Soporte Técnico, Gabinete Rack e Inventario TI
+              </h3>
+              <p class="text-xs font-medium text-tealsec-700 dark:text-tealsec-400 mt-0.5">
+                Municipalidad Distrital de Salaverry — Área de Sistemas
+              </p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Mantenimiento preventivo y diagnóstico de estaciones de trabajo, revisión física de servidores alojados en gabinete rack, soporte a usuarios municipales (hardware, software e impresoras) y actualización ordenada del inventario tecnológico.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>#ServidorRack</span>
+              <span>#SoporteTI</span>
+              <span>#Inventario</span>
+            </div>
+          </article>
+
+          <!-- Evidencia 3: Control de Activos en Red Local (Redes) -->
+          <article data-category="redes" class="evidence-card p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between print-surface">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-300">
+                  Redes
+                </span>
+                <span class="text-xs font-mono text-slate-400">Laboratorio & Campo</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                Descubrimiento de Activos y Diagnóstico de Red Local
+              </h3>
+              <p class="text-xs font-medium text-tealsec-700 dark:text-tealsec-400 mt-0.5">
+                Fundamentos de Redes · Gestión de Conectividad
+              </p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Identificación de dispositivos conectados en redes locales para apoyo en inventario y diagnóstico de conectividad, aplicando buenas prácticas de resguardo de direcciones IP, identificadores de equipo y datos sensibles.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>#RedesLocales</span>
+              <span>#Diagnóstico</span>
+              <span>#SeguridadDeDatos</span>
+            </div>
+          </article>
+
+          <!-- Evidencia 4: SentinelQA (Desarrollo) -->
+          <article data-category="desarrollo" class="evidence-card p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between print-surface">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-800 dark:text-indigo-300">
+                  Desarrollo
+                </span>
+                <span class="text-xs font-mono text-slate-400">Python · Selenium</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900 dark:text-white">
+                SentinelQA — Automatización de Recorridos y Reportes
+              </h3>
+              <p class="text-xs font-medium text-tealsec-700 dark:text-tealsec-400 mt-0.5">
+                Proyecto Técnico · Python, Selenium WebDriver, JSON & openpyxl
+              </p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Script en Python con Selenium WebDriver para automatizar recorridos de navegación web, contrastar estados base y actuales mediante estructuras JSON y generar reportes tabulares en Excel con openpyxl.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>#Python</span>
+              <span>#SeleniumWebDriver</span>
+              <span>#openpyxl</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 04: CONTACTO DIRECTO
+         ===================================================================== -->
+    <section id="contacto" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm print-surface">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl">
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-tealsec-700 dark:text-tealsec-400">
+                Sección 04 · Contacto Profesional
+              </span>
+              <h2 class="text-2xl font-extrabold text-navy-900 dark:text-white">
+                Información de Contacto
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Disponible para oportunidades de prácticas preprofesionales, soporte de sistemas, redes y evaluación de seguridad en entornos autorizados.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 no-print">
+              <button
+                id="copyEmailSecondaryBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-tealsec-600 hover:bg-tealsec-500 text-white transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copiar correo electrónico
+              </button>
+              <button
+                id="printPdfSecondaryBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-navy-850 dark:hover:bg-navy-950 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+              >
+                Imprimir / Guardar PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div>
+              <div class="text-xs font-mono text-slate-400">CORREO ELECTRÓNICO</div>
+              <a id="emailDisplay" href="mailto:solanoaguilardiego@gmail.com" class="font-semibold text-navy-900 dark:text-white hover:text-tealsec-600 dark:hover:text-tealsec-400 break-all">
+                solanoaguilardiego@gmail.com
+              </a>
+            </div>
+            <div>
+              <div class="text-xs font-mono text-slate-400">TELÉFONO</div>
+              <div class="font-semibold text-navy-900 dark:text-white">934 959 978</div>
+            </div>
+            <div>
+              <div class="text-xs font-mono text-slate-400">LINKEDIN</div>
+              <a href="https://www.linkedin.com/in/diego-solano-aguilar" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy-900 dark:text-white hover:text-tealsec-600 dark:hover:text-tealsec-400 break-all">
+                linkedin.com/in/diego-solano-aguilar
+              </a>
+            </div>
+            <div>
+              <div class="text-xs font-mono text-slate-400">UBICACIÓN</div>
+              <div class="font-semibold text-navy-900 dark:text-white">Salaverry – Trujillo, Perú</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-navy-950">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Diego Alexander Solano Aguilar · Ingeniería de Ciberseguridad — SENATI Trujillo</span>
+      <span class="font-mono">Portafolio Profesional · 2026</span>
+    </div>
+  </footer>
+
+  <!-- Lógica interactiva del portafolio -->
+  <script>
+    (function () {
+      const EMAIL_ADDRESS = 'solanoaguilardiego@gmail.com';
+      const STORAGE_KEYS = {
+        theme: 'diego_portfolio_theme_v1',
+        photo: 'diego_portfolio_photo_v1'
+      };
+
+      // Referencias del DOM
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const photoInput = document.getElementById('photoInput');
+      const profilePhoto = document.getElementById('profilePhoto');
+      const photoFallback = document.getElementById('photoFallback');
+      const photoStatusLabel = document.getElementById('photoStatusLabel');
+      const removePhotoBtn = document.getElementById('removePhotoBtn');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const evidenceCards = document.querySelectorAll('.evidence-card');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const copyEmailSecondaryBtn = document.getElementById('copyEmailSecondaryBtn');
+      const printPdfBtn = document.getElementById('printPdfBtn');
+      const printPdfSecondaryBtn = document.getElementById('printPdfSecondaryBtn');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusBannerText = document.getElementById('statusBannerText');
+
+      let bannerTimer = null;
+
+      /**
+       * Muestra un aviso breve en pantalla sin usar alert().
+       */
+      function showStatus(message) {
+        if (!statusBanner || !statusBannerText) return;
+        statusBannerText.textContent = message;
+        statusBanner.classList.remove('hidden');
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => {
+          statusBanner.classList.add('hidden');
+        }, 2800);
+      }
+
+      /**
+       * Aplica el tema claro u oscuro y guarda la preferencia si localStorage está disponible.
+       */
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+        try {
+          localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+        } catch (err) {
+          // Ignorar restricciones de almacenamiento en entornos restringidos
+        }
+      }
+
+      // Inicializar tema según preferencia guardada o preferencia del sistema
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+        if (savedTheme === 'dark') {
+          applyTheme(true);
+        } else if (savedTheme === 'light') {
+          applyTheme(false);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark);
+        }
+      } catch (err) {
+        applyTheme(false);
+      }
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const nextDark = !htmlEl.classList.contains('dark');
+          applyTheme(nextDark);
+          showStatus(nextDark ? 'Tema oscuro activado.' : 'Tema claro activado.');
+        });
+      }
+
+      /**
+       * Actualiza el estado visual del marco de foto de perfil sin aplicar filtros ni recortes faciales.
+       */
+      function updatePhotoView(dataUrl) {
+        if (dataUrl && typeof dataUrl === 'string') {
+          profilePhoto.src = dataUrl;
+          profilePhoto.classList.remove('hidden');
+          photoFallback.classList.add('hidden');
+          removePhotoBtn.classList.remove('hidden');
+          photoStatusLabel.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-tealsec-500"></span>
+            Foto real cargada
+          `;
+        } else {
+          profilePhoto.removeAttribute('src');
+          profilePhoto.classList.add('hidden');
+          photoFallback.classList.remove('hidden');
+          removePhotoBtn.classList.add('hidden');
+          photoStatusLabel.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            Sin imagen cargada
+          `;
+        }
+      }
+
+      // Recuperar foto previa guardada localmente si existe
+      try {
+        const savedPhoto = localStorage.getItem(STORAGE_KEYS.photo);
+        if (savedPhoto) {
+          updatePhotoView(savedPhoto);
+        } else {
+          updatePhotoView(null);
+        }
+      } catch (err) {
+        updatePhotoView(null);
+      }
+
+      // Cargar imagen elegida por el usuario mediante FileReader
+      if (photoInput) {
+        photoInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          if (!file.type || !file.type.startsWith('image/')) {
+            showStatus('Selecciona un archivo de imagen válido.');
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = (loadEvent) => {
+            const result = loadEvent.target && loadEvent.target.result;
+            if (typeof result === 'string') {
+              updatePhotoView(result);
+              try {
+                localStorage.setItem(STORAGE_KEYS.photo, result);
+                showStatus('Foto cargada y guardada en este navegador.');
+              } catch (err) {
+                showStatus('Foto cargada en la sesión actual.');
+              }
+            }
+          };
+          reader.onerror = () => {
+            showStatus('No se pudo leer la imagen seleccionada.');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Quitar foto y volver al estado limpio por defecto
+      if (removePhotoBtn) {
+        removePhotoBtn.addEventListener('click', () => {
+          if (photoInput) photoInput.value = '';
+          try {
+            localStorage.removeItem(STORAGE_KEYS.photo);
+          } catch (err) {
+            // Ignorar errores de almacenamiento
+          }
+          updatePhotoView(null);
+          showStatus('Foto removida.');
+        });
+      }
+
+      /**
+       * Filtra las tarjetas de evidencias por categoría seleccionada.
+       */
+      function setActiveFilter(selectedCategory) {
+        filterButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-filter') === selectedCategory;
+          btn.classList.toggle('active', isMatch);
+          if (isMatch) {
+            btn.classList.remove('bg-white', 'dark:bg-navy-900', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-800');
+            btn.classList.add('bg-navy-900', 'text-white', 'dark:bg-tealsec-600');
+          } else {
+            btn.classList.remove('bg-navy-900', 'text-white', 'dark:bg-tealsec-600');
+            btn.classList.add('bg-white', 'dark:bg-navy-900', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-800');
+          }
+        });
+
+        evidenceCards.forEach((card) => {
+          const cardCategory = card.getAttribute('data-category');
+          const shouldShow = selectedCategory === 'all' || cardCategory === selectedCategory;
+          card.classList.toggle('hidden', !shouldShow);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-filter') || 'all';
+          setActiveFilter(category);
+        });
+      });
+
+      /**
+       * Copia el correo electrónico al portapapeles con respaldo execCommand.
+       */
+      function copyEmailToClipboard() {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(EMAIL_ADDRESS)
+            .then(() => {
+              showStatus('Correo copiado: ' + EMAIL_ADDRESS);
+            })
+            .catch(() => {
+              fallbackCopy(EMAIL_ADDRESS);
+            });
+        } else {
+          fallbackCopy(EMAIL_ADDRESS);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showStatus('Correo copiado: ' + text);
+        } catch (err) {
+          showStatus('Correo: ' + text);
+        }
+      }
+
+      if (copyEmailBtn) copyEmailBtn.addEventListener('click', copyEmailToClipboard);
+      if (copyEmailSecondaryBtn) copyEmailSecondaryBtn.addEventListener('click', copyEmailToClipboard);
+
+      /**
+       * Abre el cuadro de impresión / guardar como PDF del navegador.
+       */
+      function triggerPrintOrPdf() {
+        try {
+          window.print();
+        } catch (err) {
+          showStatus('Usa Ctrl+P o Cmd+P para guardar como PDF.');
+        }
+      }
+
+      if (printPdfBtn) printPdfBtn.addEventListener('click', triggerPrintOrPdf);
+      if (printPdfSecondaryBtn) printPdfSecondaryBtn.addEventListener('click', triggerPrintOrPdf);
+    })();
+  </script>
+</body>
+</html>
